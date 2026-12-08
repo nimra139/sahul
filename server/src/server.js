@@ -10,7 +10,16 @@ const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: process.env.CLIENT_URL || 'http://localhost:3000', credentials: true } });
+const io = new Server(server, {
+  cors: {
+    origin: [
+      process.env.CLIENT_URL,
+      'http://localhost:3000',
+      'https://sahulat-peach.vercel.app',
+    ].filter(Boolean),
+    credentials: true,
+  },
+});
 
 io.use((socket, next) => {
   try {
